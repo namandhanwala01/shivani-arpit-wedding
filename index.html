@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Shivani &amp; Arpit — Wedding Invitation | 15–16 February 2027</title>
+  <meta name="description" content="Together with their families, we invite you to celebrate the wedding of Shivani & Arpit on 15–16 February 2027 at Hotel VS Imperial." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Falling Rose & Lotus Petals Canvas -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control -->
+  <button id="music-toggle" class="music-btn" type="button" aria-label="Toggle background music" aria-pressed="false" title="Play Wedding Music">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label">Music</span>
+  </button>
+
+  <audio id="bg-music" loop preload="none">
+    <source src="assets/audio/wedding_theme.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Mobile-First 9:16 Card Column -->
+  <main class="invite-shell">
+
+    <!-- SECTION 1: SHRI GANESH OPENING -->
+    <section class="card card--cream card--opening reveal-on-scroll" id="sec-ganesh" aria-label="Lord Ganesha Blessing">
+      <div class="card-border-outer">
+        <div class="card-border-inner">
+          <img src="assets/images/floral_corner.png" alt="" class="floral-corner floral-tl" aria-hidden="true" />
+          <img src="assets/images/floral_corner.png" alt="" class="floral-corner floral-br" aria-hidden="true" />
+
+          <div class="card-content center-stack">
+            <p class="mantra" lang="sa">ॐ श्री गणेशाय नमः</p>
+            <div class="ganesh-frame">
+              <img src="assets/images/ganesh.png" alt="Lord Ganesha seated on a lotus" class="ganesh-img" />
+            </div>
+            <p class="shloka-words" id="shloka-words" aria-label="With the blessings of Lord Ganesha, may this sacred union be showered with eternal grace, harmony, and joy.">
+              <!-- Words injected by JS for word-by-word fade -->
+            </p>
+            <div class="scroll-hint" aria-hidden="true">
+              <span>Scroll gently</span>
+              <span class="scroll-arrow">↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ROLLED SCROLL & MAIN INVITATION REVEAL -->
+    <section class="card card--cream card--scroll reveal-on-scroll" id="sec-scroll" aria-label="Wedding Invitation">
+      <div class="card-border-outer">
+        <div class="card-border-inner">
+          <img src="assets/images/floral_corner.png" alt="" class="floral-corner floral-tr" aria-hidden="true" />
+          <img src="assets/images/floral_corner.png" alt="" class="floral-corner floral-bl" aria-hidden="true" />
+
+          <div class="card-content center-stack">
+            <p class="eyebrow">With the blessings of Lord Ganesha</p>
+
+            <!-- Interactive Rolled Scroll -->
+            <div class="scroll-widget" id="scroll-widget">
+              <div class="scroll-rod scroll-rod--top">
+                <span class="rod-cap rod-cap--left"></span>
+                <span class="rod-bar"></span>
+                <span class="rod-cap rod-cap--right"></span>
+              </div>
+
+              <button type="button" class="scroll-cover" id="unroll-btn" aria-expanded="false" aria-controls="scroll-body">
+                <span class="monogram-crest">
+                  <span class="monogram-ring"></span>
+                  <span class="monogram-letters">S &amp; A</span>
+                </span>
+                <span class="tap-prompt">Tap the scroll to open invitation</span>
+              </button>
+
+              <div class="scroll-body" id="scroll-body" aria-hidden="true">
+                <p class="invite-lead">Together with their families, we invite you to celebrate the wedding of</p>
+                <h1 class="couple-names">
+                  <span class="name-calligraphy">Shivani</span>
+                  <span class="name-amp">&amp;</span>
+                  <span class="name-calligraphy">Arpit</span>
+                </h1>
+
+                <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+
+                <button type="button" class="date-pill-btn" id="open-calendar-modal-btn" title="Add wedding dates to Google Calendar">
+                  <span class="date-pill-icon" aria-hidden="true">📅</span>
+                  <span>15–16 FEBRUARY 2027</span>
+                </button>
+                <p class="micro-hint">Tap date to add to Google Calendar</p>
+
+                <p class="venue-heading">HOTEL VS IMPERIAL</p>
+                <p class="venue-sub">Akola, Maharashtra</p>
+              </div>
+
+              <div class="scroll-rod scroll-rod--bottom">
+                <span class="rod-cap rod-cap--left"></span>
+                <span class="rod-bar"></span>
+                <span class="rod-cap rod-cap--right"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: WEDDING COUNTDOWN -->
+    <section class="card card--forest card--countdown reveal-on-scroll" id="sec-countdown" aria-label="Wedding Countdown">
+      <div class="card-border-outer card-border-outer--gold">
+        <div class="card-border-inner card-border-inner--gold">
+          <div class="card-content center-stack">
+            <p class="eyebrow eyebrow--gold">Counting Down To Forever</p>
+            <h2 class="section-title section-title--ivory">16 February 2027</h2>
+            <p class="body-italic body-italic--gold">Two hearts, one destiny. A lifetime of love, laughter and togetherness.</p>
+
+            <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="off">
+              <div class="cd-box">
+                <span class="cd-num" id="cd-days">00</span>
+                <span class="cd-label">Days</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-hours">00</span>
+                <span class="cd-label">Hours</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-mins">00</span>
+                <span class="cd-label">Minutes</span>
+              </div>
+              <div class="cd-box">
+                <span class="cd-num" id="cd-secs">00</span>
+                <span class="cd-label">Seconds</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn-outline-gold" id="calendar-drawer-trigger">
+              Add Celebrations to Google Calendar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WEDDING CELEBRATIONS (SWIPEABLE CARDS) -->
+    <section class="card card--cream card--events reveal-on-scroll" id="sec-events" aria-label="Wedding Celebrations">
+      <div class="card-border-outer">
+        <div class="card-border-inner">
+          <div class="card-content events-layout">
+            <header class="events-header">
+              <p class="eyebrow">15 &amp; 16 February 2027</p>
+              <h2 class="section-title">The Celebrations</h2>
+              <p class="micro-hint">Swipe or use arrows • Tap any card to expand</p>
+            </header>
+
+            <div class="carousel-wrapper">
+              <button type="button" class="carousel-arrow carousel-arrow--prev" id="ev-prev" aria-label="Previous event">‹</button>
+              <div class="events-track" id="events-track" tabindex="0" aria-label="Swipeable wedding events">
+                <!-- Cards rendered by JS -->
+              </div>
+              <button type="button" class="carousel-arrow carousel-arrow--next" id="ev-next" aria-label="Next event">›</button>
+            </div>
+
+            <div class="carousel-dots" id="ev-dots" role="tablist" aria-label="Event slides"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: WISHES & BLESSINGS -->
+    <section class="card card--cream card--wishes reveal-on-scroll" id="sec-wishes" aria-label="Send Your Wishes">
+      <div class="card-border-outer">
+        <div class="card-border-inner">
+          <img src="assets/images/floral_corner.png" alt="" class="floral-corner floral-tl" aria-hidden="true" />
+          <div class="card-content wishes-layout">
+            <p class="eyebrow">For Shivani &amp; Arpit</p>
+            <h2 class="section-title">Send Your Wishes</h2>
+            <p class="body-italic">Your blessings mean the world to us as we begin this new chapter.</p>
+
+            <form id="wishes-form" class="wishes-form" novalidate>
+              <input type="text" id="wish-name" class="input-field" placeholder="Your Name" maxlength="60" required aria-label="Your Name" />
+              <textarea id="wish-msg" class="input-field input-textarea" rows="3" placeholder="Write a warm blessing for Shivani & Arpit..." maxlength="280" required aria-label="Your Blessing"></textarea>
+              <div class="wishes-actions">
+                <button type="submit" class="btn-primary-gold">Post Blessing</button>
+                <button type="button" id="share-wish-btn" class="btn-secondary-olive">Share Wishes</button>
+              </div>
+            </form>
+
+            <div class="wishes-list" id="wishes-list" aria-label="Guest Blessings">
+              <!-- Wishes rendered by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: SHARE YOUR PHOTOS (LOCAL PREVIEW) -->
+    <section class="card card--cream card--photos reveal-on-scroll" id="sec-photos" aria-label="Share Your Photos">
+      <div class="card-border-outer">
+        <div class="card-border-inner">
+          <div class="card-content photos-layout">
+            <p class="eyebrow">Captured Moments</p>
+            <h2 class="section-title">Wedding Photo Preview</h2>
+            <p class="body-italic">Select your favourite celebration moments from your device to preview them in the album frame.</p>
+
+            <label class="photo-dropzone" for="photo-input">
+              <span class="dropzone-icon" aria-hidden="true">📷</span>
+              <span class="dropzone-title">Tap to select photos</span>
+              <span class="dropzone-sub">Local preview only — photos stay on your device</span>
+              <input type="file" id="photo-input" accept="image/*" multiple hidden />
+            </label>
+
+            <div class="photo-preview-grid" id="photo-preview-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: VENUE & GOOGLE MAPS -->
+    <section class="card card--forest card--venue reveal-on-scroll" id="sec-venue" aria-label="Wedding Venue">
+      <div class="card-border-outer card-border-outer--gold">
+        <div class="card-border-inner card-border-inner--gold">
+          <div class="card-content venue-layout">
+            <p class="eyebrow eyebrow--gold">The Venue</p>
+            <h2 class="section-title section-title--ivory">Hotel VS Imperial</h2>
+            <p class="venue-address">Old Balapur Road, Ayodhya Nagar,<br />Balapur Naka T-Junction, Akola, Maharashtra 444002</p>
+
+            <div class="map-frame">
+              <iframe
+                title="Hotel VS Imperial on Google Maps"
+                src="https://maps.google.com/maps?q=Hotel+VS+Imperial+Akola&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+            </div>
+
+            <div class="venue-buttons">
+              <a class="btn-primary-gold" href="https://www.google.com/maps/search/?api=1&query=Hotel+VS+Imperial+Akola" target="_blank" rel="noopener noreferrer">
+                Open in Google Maps
+              </a>
+              <a class="btn-outline-gold" href="https://www.google.com/maps/dir/?api=1&destination=Hotel+VS+Imperial+Akola" target="_blank" rel="noopener noreferrer">
+                Get Directions
+              </a>
+            </div>
+
+            <footer class="invite-footer">
+              <p class="footer-names">Shivani &amp; Arpit</p>
+              <p class="footer-note">We can&rsquo;t wait to celebrate with you &bull; 15–16 February 2027</p>
+            </footer>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EVENT FULLSCREEN MODAL -->
+  <div class="modal-backdrop" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="modal-event-title" hidden>
+    <div class="modal-card" id="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close event details">&times;</button>
+      <div class="modal-art-wrap">
+        <img id="modal-event-img" src="assets/images/carnival.png" alt="Event artwork" />
+      </div>
+      <p class="modal-date" id="modal-event-date"></p>
+      <h3 class="modal-title" id="modal-event-title"></h3>
+      <p class="modal-time" id="modal-event-time"></p>
+      <p class="modal-venue">Hotel VS Imperial</p>
+      <p class="modal-desc" id="modal-event-desc"></p>
+      <div class="modal-theme" id="modal-event-theme"></div>
+      <a class="btn-primary-gold modal-cal-link" id="modal-cal-link" href="#" target="_blank" rel="noopener noreferrer">
+        Add to Google Calendar
+      </a>
+    </div>
+  </div>
+
+  <!-- GOOGLE CALENDAR LIST MODAL -->
+  <div class="modal-backdrop" id="calendar-modal" role="dialog" aria-modal="true" aria-labelledby="cal-modal-title" hidden>
+    <div class="modal-card modal-card--cream">
+      <button type="button" class="modal-close" id="cal-modal-close" aria-label="Close calendar options">&times;</button>
+      <p class="eyebrow">Save The Dates</p>
+      <h3 class="modal-title" id="cal-modal-title">Add to Google Calendar</h3>
+      <p class="body-italic">Choose any celebration below to save it directly to your Google Calendar.</p>
+      <div class="cal-list" id="cal-list"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

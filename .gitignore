@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+*secret*
+
+# Temporary & Cache Files
+*.log
+*.tmp
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Build Artifacts
+dist/
+build/
+
+# Unused Intermediate Audio
+assets/audio/*.wav
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
