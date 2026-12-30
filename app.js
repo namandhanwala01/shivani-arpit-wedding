@@ -41,7 +41,7 @@
       date: '15 February 2027',
       time: '7:00 PM',
       art: 'assets/images/sangeet.jpg',
-      themeCard: 'forest',
+      themeCard: 'emerald',
       desc: 'An enchanting evening of music, dance, and sparkling celebration under chandeliers.',
       paletteLabel: 'Visual Palette: Emerald, Champagne & Ivory',
       paletteDots: ['#183024', '#D4AF37', '#FBF5E6'],
@@ -86,7 +86,7 @@
       date: '16 February 2027',
       time: '8:00 PM',
       art: 'assets/images/reception.jpg',
-      themeCard: 'forest',
+      themeCard: 'maroon',
       desc: 'A royal evening of celebration, warmth, and togetherness as newlyweds.',
       paletteLabel: 'Visual Palette: Deep Forest, Gold & Pearl',
       paletteDots: ['#183024', '#D4AF37', '#F3E9D2'],
@@ -389,7 +389,8 @@
   });
 
   function openEventModal(ev) {
-    modalCard.className = `modal-card ${ev.themeCard === 'forest' ? 'modal-card--forest' : ''}`;
+    const modalThemeClass = ev.themeCard === 'emerald' ? 'modal-card--emerald' : (ev.themeCard === 'maroon' ? 'modal-card--maroon' : '');
+    modalCard.className = `modal-card ${modalThemeClass}`.trim();
     document.getElementById('modal-event-img').src = ev.art;
     document.getElementById('modal-event-img').alt = ev.title;
     document.getElementById('modal-event-date').textContent = ev.date;
